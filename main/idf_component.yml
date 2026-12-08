@@ -1,0 +1,21 @@
+## IDF Component Manager Manifest File
+dependencies:
+  # Board BSP for the XC 3.4C (round 800x800 JD9365 + GT911 + ES8311/ES7210).
+  # The shell drives the panel through its own lgfx stack (main/Panel_*.h) and
+  # reads touch itself; this component stays as the authoritative pin/timing
+  # reference on disk (esp_lcd_jd9365 ^2 init tables, bsp audio wiring).
+  waveshare/esp32_p4_wifi6_touch_lcd_xc: "3.0.1"
+  lvgl/lvgl:
+    version: "^9"
+    public: true
+  espressif/usb_host_hid: "^1.0.1"       # USB keyboard/mouse class driver (hub handled by usb lib)
+  # WiFi via the on-board ESP32-C6 (same lanes as Waveshare factory firmware, IDF 6.1):
+  espressif/esp_wifi_remote: ">=1.6,<2.0"
+  espressif/esp_hosted: ">=2.12,<3.0"
+  # Xiaozhi agent core (W1: registry allows IDF >=5.5 with no upper bound;
+  # compile compatibility against 6.1.1 verified by this build).
+  espressif/esp_xiaozhi: "^0.2"
+  # Voice pipeline for the xiaozhi app (components/xiaozhi): opus + ES7210/ES8311
+  # via esp_codec_dev (pulled by the BSP) + esp-sr AFE/WakeNet ("MMR", dual mic).
+  espressif/esp_audio_codec: "^2.4"
+  espressif/esp-sr: "^2.4"

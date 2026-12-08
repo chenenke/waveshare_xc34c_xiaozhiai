@@ -1,0 +1,14 @@
+dependencies:
+  cmake_utilities: 0.*
+  idf:
+    version: '>=5.3'
+description: ESP LCD JD9366 (MIPI-DSI) driver for Yuying 10.1-inch incell panel
+issues: https://github.com/Kevincoooool/ESP32P4_KSDIY/issues
+repository: https://github.com/Kevincoooool/ESP32P4_KSDIY.git
+sbom:
+  originator: 'Organization: Espressif Systems (Shanghai) CO LTD'
+  supplier: 'Organization: Espressif Systems (Shanghai) CO LTD'
+targets:
+- esp32p4
+url: https://github.com/Kevincoooool/ESP32P4_KSDIY/tree/main/Yuying_Firmware/10_lcd_jd9165/components/esp_lcd_jd9366
+version: 1.0.1

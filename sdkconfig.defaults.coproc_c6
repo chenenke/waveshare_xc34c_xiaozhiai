@@ -1,0 +1,7 @@
+# WiFi co-processor = ESP32-C6 (onboard on nano386 / p4wifi6kit).
+# Included by CMakeLists.txt when ESP386_TARGET maps to C6; do not edit the
+# generated sdkconfig by hand -- set ESP386_COPROC or pick the board target.
+CONFIG_SLAVE_IDF_TARGET_ESP32C6=y
+CONFIG_ESP_HOSTED_CP_TARGET_ESP32C6=y
+CONFIG_ESP_HOSTED_IDF_SLAVE_TARGET="esp32c6"
+CONFIG_IDF_SLAVE_TARGET="esp32c6"

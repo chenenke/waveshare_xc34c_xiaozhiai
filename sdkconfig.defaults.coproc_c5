@@ -1,0 +1,7 @@
+# WiFi co-processor = ESP32-C5 (onboard on OSPTek P4C5-Module).
+# Included by CMakeLists.txt when ESP386_TARGET maps to C5; do not edit the
+# generated sdkconfig by hand -- set ESP386_COPROC or pick the board target.
+CONFIG_SLAVE_IDF_TARGET_ESP32C5=y
+CONFIG_ESP_HOSTED_CP_TARGET_ESP32C5=y
+CONFIG_ESP_HOSTED_IDF_SLAVE_TARGET="esp32c5"
+CONFIG_IDF_SLAVE_TARGET="esp32c5"

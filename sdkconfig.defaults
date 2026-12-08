@@ -1,0 +1,88 @@
+CONFIG_IDF_TARGET="esp32p4"
+
+# Board: 16MB flash, 32MB PSRAM
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y   # official profile: QIO@80M + PSRAM 250M is unstable
+                                    # (our 250M boot death was QIO, not 250M itself)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# app binary >1MB with hub support: 8MB factory partition
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_SPIRAM=y
+# Official rev3 profile (xc_official sdkconfig.defaults / brookesia demo):
+# HEX + 250M + XIP_FROM_PSRAM, NO fetch-instructions/rodata (less PSRAM
+# traffic competing with the DSI bridge DMA that scans the framebuffer).
+CONFIG_SPIRAM_MODE_HEX=y
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=32768
+CONFIG_SPIRAM_SPEED_250M=y
+CONFIG_CACHE_L2_CACHE_256KB=y
+CONFIG_CACHE_L2_CACHE_LINE_128B=y
+
+# USB host: the board's 4 Type-A ports sit behind an external hub chip. The
+# hub driver + the xiaozhi audio stack together kill the DSI video stream
+# (diag bisect: xz+usb=black, either alone=white), so hubs stay OFF here.
+CONFIG_USB_HOST_HUBS_SUPPORTED=n
+CONFIG_USB_HOST_HUB_MULTI_LEVEL=n
+
+# Bootloader quiet, keep partition table at default boundary
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
+CONFIG_BOOTLOADER_LOG_LEVEL=2
+
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=10240
+CONFIG_FREERTOS_HZ=1000
+CONFIG_FREERTOS_TIMER_TASK_STACK_DEPTH=4096
+CONFIG_ESP_TASK_WDT_EN=n
+
+# Chip revision v3.x (this board: v3.2)
+CONFIG_ESP32P4_REV_MIN_300=y
+
+# LVGL: PNG decoder + stdio filesystem (letter S: -> "S:/sdcard/...")
+CONFIG_LV_USE_LODEPNG=y
+CONFIG_LV_USE_FS_STDIO=y
+CONFIG_LV_FS_STDIO_LETTER=83
+# fonts used by the UI (tab5-pc references 14/20/24/28/32/36)
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_FONT_MONTSERRAT_24=y
+CONFIG_LV_FONT_MONTSERRAT_28=y
+CONFIG_LV_FONT_MONTSERRAT_32=y
+CONFIG_LV_FONT_MONTSERRAT_36=y
+
+# Ethernet: IP101 PHY (board U7), pins from platform eth2ap example
+CONFIG_EXAMPLE_USE_INTERNAL_ETHERNET=y
+CONFIG_EXAMPLE_ETH_PHY_IP101=y
+CONFIG_EXAMPLE_ETH_MDC_GPIO=31
+CONFIG_EXAMPLE_ETH_MDIO_GPIO=52
+CONFIG_EXAMPLE_ETH_PHY_RST_GPIO=51
+CONFIG_EXAMPLE_ETH_PHY_ADDR=-1
+CONFIG_ETH_ENABLED=y
+CONFIG_ETH_USE_ESP32_EMAC=y
+CONFIG_ETH_PHY_INTERFACE_RMII=y
+CONFIG_ETH_RMII_CLK_INPUT=y
+
+# lwIP NAPT: guest_net.h routes the emulated PC's 192.168.77.0/24 through the
+# Ethernet link (needs IP_FORWARD as well, otherwise NAPT is not selectable).
+CONFIG_LWIP_IP_FORWARD=y
+CONFIG_LWIP_IPV4_NAPT=y
+CONFIG_LWIP_IPV4_NAPT_PORTMAP=y
+
+# ESP32-P4-NANO: local JD9366 driver for the 10.1 DSI panel
+CONFIG_NANO_USE_JD9366_PANEL=y
+
+# esp-sr wake word (factory firmware's choice for this board): "你好小智".
+# srmodels.bin is built into build_xc34c/ and flashed to the 'model' partition.
+CONFIG_SR_WN_WN9S_NIHAOXIAOZHI=y
+
+# LVGL on ESP-IDF is Kconfig-driven (lv_conf_kconfig.h wins over any lv_conf.h
+# file -- the copy-into-component trick does NOT work). Use the builtin pool in
+# DRAM like the factory firmware: LVGL objects in the PSRAM heap die when the
+# esp-sr model partition mmaps into the same external vaddr window.
+CONFIG_LV_USE_BUILTIN_MALLOC=y
+CONFIG_LV_MEM_SIZE=65536   # 64KB like p4frame/NANO; 256KB ate the whole internal DRAM heap (boot-loop)
+
+# C6 (esp_hosted): smaller SDIO queues free internal DMA RAM
+CONFIG_ESP_HOSTED_SDIO_TX_Q_SIZE=6
+CONFIG_ESP_HOSTED_SDIO_RX_Q_SIZE=6
+CONFIG_ESP_HOSTED_MEMPOOL_PREFER_SPIRAM=y

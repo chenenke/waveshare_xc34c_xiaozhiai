@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ESP-IDF 构建产物
+build/
+build_*/
+managed_components/
+sdkconfig
+sdkconfig.old
+
+# 日志与临时文件
+*.log
+*.tmp
+__pycache__/
+*.pyc
+
+# 编辑器
+.vscode/
+.idea/
+*.swp

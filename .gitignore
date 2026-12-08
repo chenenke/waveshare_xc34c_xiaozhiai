@@ -20,3 +20,6 @@ __pycache__/
 .vscode/
 .idea/
 *.swp
+
+# 编译固件（作为 GitHub Release 附件发布，不进源码仓库）
+p4xiao-v1.0.0-voice-e2e-firmware/
